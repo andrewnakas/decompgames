@@ -1,7 +1,9 @@
 import {readdir,readFile,writeFile} from 'node:fs/promises';
 async function walk(dir){const list=await readdir(dir,{withFileTypes:true});return (await Promise.all(list.map(f=>f.isDirectory()?walk(`${dir}/${f.name}`):`${dir}/${f.name}`))).flat();}
 const files=await walk('dist');
-const paths=files.filter(p=>p.endsWith('/index.html')&&!p.includes('/play/')&&!p.includes('/engine/')&&!p.includes('/runtime/')&&!p.includes('/404')).map(p=>p.replace(/^dist/,'').replace(/index.html$/,''));
+const paths=files.filter(p=>p.endsWith('/index.html')&&!p.includes('/play/')&&!p.includes('/engine/')&&!p.includes('/runtime/')&&!p.includes('/404')).map(p=>p.replace(/^dist/,'').replace(/index.html$/,''))
+ // /games/ repeats the home page catalogue and declares / as its canonical, so it stays out of the sitemap.
+ .filter(p=>p!=='/games/');
 await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p=>`<url><loc>https://decompgames.com${p}</loc></url>`).join('')}</urlset>`);
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nDisallow: /runtime/\nSitemap: https://decompgames.com/sitemap.xml\n');
 // The feed is built from the dated headings in the updates page: "## September 27, 2026 — Title".
