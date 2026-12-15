@@ -21,3 +21,7 @@ https://play.decompgames.com/games/* https://decompgames.com/games/:splat 302
 /games/opentyrian/ / 302
 /games/opentyrian / 302
 /play/opentyrian/ / 302
+/games/sonic-1/ /games/sonic-the-hedgehog/ 301
+/games/sonic-1 /games/sonic-the-hedgehog/ 301
+/games/sonic-2/ /games/sonic-the-hedgehog-2/ 301
+/games/sonic-2 /games/sonic-the-hedgehog-2/ 301
